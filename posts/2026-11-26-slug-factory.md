@@ -475,6 +475,10 @@ The next timing ladder was completed on November 28, 2026, on deepcore, a Linux 
 
 These are complete factorizations, including the initial rho attempt and, for GNFS, polynomial selection, sieving, filtering, linear algebra, and square roots. Elapsed time is measured by the wall clock; CPU time is user plus system time summed across the program's threads. Each answer was checked against the known factors, and their product was checked against the input. The `c` labels identify generated or corpus semiprimes; the RSA labels identify the RSA challenge numbers.
 
+![Deepcore elapsed factoring times for all 29 inputs from 20 through 160 digits, with a time label at every point and separate panels for 20–70, 75–115, and 120–160 digits](/posts/images/slug-factory-deepcore-timings.svg)
+
+*Complete factoring times on deepcore. Every point is labeled with its elapsed time. The vertical axes are logarithmic. [Timing data](/downloads/slug-factory-deepcore-timings.csv).*
+
 | Digits | Input | Method | Elapsed time | CPU time (s) |
 |---:|---|---|---:|---:|
 | 20 | c20 | QS | 0.7 s | 5.3 |
