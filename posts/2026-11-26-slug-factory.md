@@ -509,7 +509,7 @@ These are complete factorizations, including the initial rho attempt and, for GN
 
 The program selected QS for the 20–70 digit inputs and GNFS from 75 digits onward. RSA-155 took 8 hours 36 minutes; RSA-160 took 17 hours 35 minutes and used 241.1 GiB of peak resident memory. CPU time need not increase in step with elapsed time: c125 took 48 minutes 43 seconds, while RSA-130 took 40 minutes 42 seconds but used more CPU time, averaging about 158 busy threads against 84.
 
-The RSA-100 and c105 entries use the November 28 reruns on the quiet machine, replacing the original runs that overlapped a CADO-NFS build. All rows use the same release build: Slug Factory `61fe1773`, rump `7b1edbc`, entropy `b2cc95a`, and Rust 1.98.1. [Download the deepcore timing data](/downloads/slug-factory-deepcore-timings.csv), including exact inputs and factors, CPU and memory measurements, timestamps, and full source revisions.
+All rows use the same release build: Slug Factory `61fe1773`, rump `7b1edbc`, entropy `b2cc95a`, and Rust 1.98.1. [Download the deepcore timing data](/downloads/slug-factory-deepcore-timings.csv), including exact inputs and factors, CPU and memory measurements, timestamps, and full source revisions.
 
 ## Source Code
 
