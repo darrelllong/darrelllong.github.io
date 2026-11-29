@@ -457,7 +457,9 @@ The quadratic sieve has estimated complexity $L_N[1/2,1]$. For the general numbe
 
 ## Timings
 
-All of these runs used NVIDIA DGX Sparks, with 20 CPU workers per machine.
+### DGX Sparks
+
+These runs used NVIDIA DGX Sparks, with 20 CPU workers per machine.
 
 ![Elapsed factoring time from 100 through 140 digits, with separate panels for single-machine and four-machine runs](/posts/images/slug-factory-timings.svg)
 
@@ -466,6 +468,48 @@ All of these runs used NVIDIA DGX Sparks, with 20 CPU workers per machine.
 The single-machine ladder runs from 100 to 115 digits. At 100 digits, the complete calculation took about three and a half minutes on Sekhmet and four minutes on Hathor. At 115 digits, it took about twenty-one and twenty-two minutes. Sekhmet used its local hard disk; Hathor accessed that disk over NFS.
 
 The four-machine ladder reaches 140 digits. The 120-digit input took twelve minutes, and the 140-digit input took about an hour and thirty-eight minutes. Those timings include polynomial selection, sieving, the matrix calculation, and square roots.
+
+### Deepcore
+
+The next timing ladder was completed on November 28, 2026, on deepcore, a Linux server with two AMD EPYC 7702 processors, 128 physical cores, 256 hardware threads, and 1 TB of memory. Each input ran separately, with the program choosing its method and worker count. Work files were stored in the NFS home directory.
+
+These are complete factorizations, including the initial rho attempt and, for GNFS, polynomial selection, sieving, filtering, linear algebra, and square roots. Elapsed time is measured by the wall clock; CPU time is user plus system time summed across the program's threads. Each answer was checked against the known factors, and their product was checked against the input. The `c` labels identify generated or corpus semiprimes; the RSA labels identify the RSA challenge numbers.
+
+| Digits | Input | Method | Elapsed time | CPU time (s) |
+|---:|---|---|---:|---:|
+| 20 | c20 | QS | 0.7 s | 5.3 |
+| 25 | c25 | QS | 0.3 s | 1.9 |
+| 30 | c30 | QS | 0.2 s | 0.9 |
+| 35 | c35 | QS | 0.2 s | 0.5 |
+| 40 | c40 | QS | 0.2 s | 0.6 |
+| 45 | c45 | QS | 0.4 s | 1.4 |
+| 50 | c50 | QS | 0.6 s | 2.1 |
+| 55 | c55 | QS | 1.1 s | 6.6 |
+| 60 | c60 | QS | 4.6 s | 24.6 |
+| 65 | c65 | QS | 11.6 s | 51.1 |
+| 70 | c70 | QS | 13.7 s | 110.1 |
+| 75 | c75 | GNFS | 1 m 41 s | 676.4 |
+| 80 | c80 | GNFS | 2 m 05 s | 1,107.7 |
+| 85 | c85 | GNFS | 2 m 53 s | 2,734.8 |
+| 90 | c90 | GNFS | 3 m 40 s | 4,479.3 |
+| 95 | c95 | GNFS | 5 m 30 s | 8,270.6 |
+| 100 | RSA-100 | GNFS | 6 m 25 s | 12,633.1 |
+| 105 | c105 | GNFS | 10 m 18 s | 28,849.4 |
+| 110 | RSA-110 | GNFS | 14 m 57 s | 56,091.9 |
+| 115 | c115 | GNFS | 21 m 51 s | 104,117.2 |
+| 120 | RSA-120 | GNFS | 34 m 10 s | 135,765.8 |
+| 125 | c125 | GNFS | 48 m 43 s | 244,366.1 |
+| 130 | RSA-130 | GNFS | 40 m 42 s | 386,386.6 |
+| 135 | c135 | GNFS | 1 h 04 m 45 s | 724,967.8 |
+| 140 | RSA-140 | GNFS | 1 h 56 m 09 s | 1,315,967.8 |
+| 145 | c145 | GNFS | 3 h 20 m 06 s | 2,384,181.0 |
+| 150 | RSA-150 | GNFS | 5 h 34 m 05 s | 4,043,088.1 |
+| 155 | RSA-155 | GNFS | 8 h 35 m 47 s | 6,189,425.3 |
+| 160 | RSA-160 | GNFS | 17 h 35 m 23 s | 12,658,213.9 |
+
+The program selected QS for the 20–70 digit inputs and GNFS from 75 digits onward. RSA-155 took 8 hours 36 minutes; RSA-160 took 17 hours 35 minutes and used 241.1 GiB of peak resident memory. CPU time need not increase in step with elapsed time: c125 took 48 minutes 43 seconds, while RSA-130 took 40 minutes 42 seconds but used more CPU time, averaging about 158 busy threads against 84.
+
+The RSA-100 and c105 entries use the November 28 reruns on the quiet machine, replacing the original runs that overlapped a CADO-NFS build. All rows use the same release build: Slug Factory `61fe1773`, rump `7b1edbc`, entropy `b2cc95a`, and Rust 1.98.1. [Download the deepcore timing data](/downloads/slug-factory-deepcore-timings.csv), including exact inputs and factors, CPU and memory measurements, timestamps, and full source revisions.
 
 ## Source Code
 
