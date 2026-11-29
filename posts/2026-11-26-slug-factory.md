@@ -1,20 +1,22 @@
 ---
-title: "Slug Factory: Integer Factoring in Rust"
+title: "Slug Factory: Integer Factoring Utility"
 date: "2026-11-26"
 tags: ["mathematics", "algorithms", "rust", "number-theory"]
-excerpt: "A factoring program in Rust, and the mathematics behind Pollard rho, the quadratic sieve, and the general number field sieve."
+excerpt: "An integer-factoring utility, and the mathematics behind Pollard rho, the quadratic sieve, and the general number field sieve."
 ---
 
 ![A banana slug splitting into several smaller banana slugs](/posts/images/slug-factory.png)
 
-[Slug Factory](https://github.com/darrelllong/slug-factory) is an integer-factoring program I wrote in Rust. It provides a `factor` command and a library interface.
+[Slug Factory](https://github.com/darrelllong/slug-factory) is an integer-factoring utility I wrote. It provides a `factor` command and a library interface.
 
 ```text
 $ factor 18446744073709551617
 18446744073709551617: 274177 67280421310721
 ```
 
-The program combines Pollard rho, a self-initializing multiple-polynomial quadratic sieve, and a general number field sieve. It removes small factors and recognizes prime powers before applying the more expensive methods. Its arithmetic comes from my [rump](https://github.com/darrelllong/rump) multiprecision library, with random generators and probability functions supplied by [entropy](https://github.com/darrelllong/entropy). The implementation is in Rust, and the code is available under the BSD 3-Clause license.
+I chose Rust for its memory safety and portability. The same code runs across platforms without changes.
+
+The program combines Pollard rho, a self-initializing multiple-polynomial quadratic sieve, and a general number field sieve. It removes small factors and recognizes prime powers before applying the more expensive methods. Its arithmetic comes from my [rump](https://github.com/darrelllong/rump) multiprecision library, with random generators and probability functions supplied by [entropy](https://github.com/darrelllong/entropy). The code is available under the BSD 3-Clause license.
 
 The number field sieve implements polynomial selection, relation collection, filtering, sparse linear algebra over the two-element field, and algebraic square roots. It supports distributed computation and saved runs that can be resumed. The matrix solver can use either block Lanczos or block Wiedemann.
 

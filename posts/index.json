@@ -1,7 +1,7 @@
 [
   {
     "slug": "2026-11-26-slug-factory",
-    "title": "Slug Factory: Integer Factoring in Rust",
+    "title": "Slug Factory: Integer Factoring Utility",
     "date": "2026-11-26",
     "tags": [
       "mathematics",
@@ -9,7 +9,7 @@
       "rust",
       "number-theory"
     ],
-    "excerpt": "A factoring program in Rust, and the mathematics behind Pollard rho, the quadratic sieve, and the general number field sieve."
+    "excerpt": "An integer-factoring utility, and the mathematics behind Pollard rho, the quadratic sieve, and the general number field sieve."
   },
   {
     "slug": "2026-11-07-glen-langdon-and-arithmetic-coding",
