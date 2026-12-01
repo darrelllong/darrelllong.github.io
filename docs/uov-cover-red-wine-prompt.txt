@@ -1,0 +1,10 @@
+Tool: built-in image_gen
+Final asset: posts/images/uov-oil-and-vinegar-red-wine.png
+Edit target: posts/images/uov-oil-and-vinegar.png
+
+Use case: precise-object-edit
+Asset type: oil-and-vinegar blog cover.
+Input image: the supplied original illustration without a bottle is the edit target.
+Primary request: add one properly sized, elegant stemmed glass of red wine on the same tabletop, behind and to the left of the shallow ivory dish. No wine bottle. The wineglass must have realistic proportions: a generous rounded bowl tapering toward the rim, a slender stem, and a broad flat circular foot, filled approximately one-third of the bowl with deep garnet red wine. Show the entire glass from rim to base. A real wineglass is about 21–23 cm tall and the dish about 24–27 cm in diameter; respect that scale and coherent perspective, without making a miniature glass. Pull the viewpoint back slightly and adjust the camera angle if needed to accommodate the whole wineglass naturally in the background. Use convincing glass transparency, reflections, refraction, a horizontal wine surface, and a subtle contact shadow in the same warm daylight.
+Preserve the woman's accepted hand anatomy, fingers, soft pink manicure, relaxed grip on the baguette, natural proportions, and the hand's relationship to the bread. Preserve the shallow ivory dish of golden olive oil and dark balsamic vinegar and its ripples. The foreground may be modestly smaller within the frame to allow the slightly wider view. Maintain the realistic fine oil-painting style, warm neutral tabletop palette, and landscape 3:2 composition. Keep the hand and bread as the primary subject; the wineglass is a secondary background element. No bottle, label, additional hands, fingers, food, text, logos, or watermarks.
+

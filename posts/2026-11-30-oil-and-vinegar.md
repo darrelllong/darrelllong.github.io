@@ -5,7 +5,7 @@ tags: ["cryptography", "mathematics", "post-quantum", "rust"]
 excerpt: "A new quantum-algorithm result for module lattices prompted our Rust implementation of Unbalanced Oil and Vinegar. The mathematics, performance, and case for cryptographic agility."
 ---
 
-![A woman's hand dipping a piece of baguette into a shallow dish of olive oil and balsamic vinegar.](/posts/images/uov-oil-and-vinegar.png)
+![A woman's hand dipping a piece of baguette into a shallow dish of olive oil and balsamic vinegar, with a glass of red wine in the background.](/posts/images/uov-oil-and-vinegar-red-wine.png)
 
 The reason we have a UOV implementation now is Anthropic's November 2026 paper, [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf). It presents new quantum algorithms for several structured lattice problems. That is a concrete reason to have an alternative based on different mathematics.
 
@@ -188,9 +188,9 @@ $$
 2^{(\log n)^{O(1)}}.
 $$
 
-Sections 9.6 and 12.5 describe asymptotic parameter families extending ML-KEM and ML-DSA as the ring degree grows. Those families are not the fixed parameter sets in the standards. The authors call the algorithms *galactic* because their resource requirements are enormous. They explicitly state that the algorithms are impractical for the standardized parameters; their success-probability bounds for ML-DSA's rounded samples are also uninformative at those parameters. The result does not establish a practical break of ML-KEM or ML-DSA.
+Sections 9.6 and 12.5 describe asymptotic parameter families extending ML-KEM and ML-DSA as the ring degree grows. Those families are not the fixed parameter sets in the standards. The authors call the algorithms *galactic*, in the sense discussed by [Richard Lipton](https://rjlipton.com/2010/10/23/galactic-algorithms/): favorable asymptotic bounds with costs that make the algorithms impractical at realistic input sizes. They explicitly state that the algorithms are impractical for the standardized parameters; their success-probability bounds for ML-DSA's rounded samples are also uninformative at those parameters. The result does not establish a practical break of ML-KEM or ML-DSA.
 
-It does change what we know about algorithms for this structured family. That is enough to motivate implementing a signature scheme whose security rests on a different problem. UOV supplies that alternative for signatures; it does not perform ML-KEM's key-encapsulation function.
+It does change what we know about algorithms for this structured family. As Lipton explains, a galactic algorithm can introduce techniques that later lead to practical algorithms. That is enough to motivate implementing a signature scheme whose security rests on a different problem. UOV supplies that alternative for signatures; it does not perform ML-KEM's key-encapsulation function.
 
 ## Two kinds of cryptographic security
 
@@ -198,13 +198,15 @@ It does change what we know about algorithms for this structured family. That is
 
 **Computational security** rests on the difficulty of carrying out an attack. A solution can be found in principle, and there may be an efficient way to recognize it. For UOV, an attacker can check a candidate forgery with the public verification algorithm. The security claim is that producing a valid forgery without the private key requires infeasible computation. Our public-key schemes depend on this kind of security and on [assumptions about computational difficulty](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html).
 
-We want the required work to exceed any physically realizable attack budget. Saying that the universe should reach heat death before the computation finishes expresses that ambition. A concrete security claim must specify the computational model, resources, and attack success probability. The estimate depends on the algorithms available to the attacker, including quantum algorithms. A better attack can change it.
+We want the required work to exceed any physically realizable attack budget. Saying that the universe should reach heat death before the computation finishes expresses that ambition. A concrete security claim must specify the computational model, resources, and attack success probability. The estimate depends on the algorithms available to the attacker, including quantum algorithms. A new attack can reduce the required work enough to make the attack feasible.
 
 ## Cryptographic agility
 
-We live in uncertain times. It is stupid to be wedded to a single cryptographic algorithm. An unpleasant surprise means we were wrong about computational infeasibility: some clever person or robot found a flaw in the algorithm or a faster way to attack it. We need to be able to replace an unsafe algorithm without rebuilding every system that depends on it.
+We live in uncertain times. It is stupid to be wedded to a single cryptographic algorithm. An unpleasant surprise means we were wrong about computational infeasibility: some clever person or robot found a flaw or an attack fast enough to be feasible. We need to be able to replace an unsafe algorithm without rebuilding every system that depends on it.
 
-We do not have a proof that $P\ne NP.$ Even that would establish only that some problems with efficiently checkable solutions cannot be solved in polynomial time in the worst case. Cryptography needs hardness for the instances produced by its actual key-generation procedure. A generally difficult problem can have easy special cases, and a cryptosystem can inadvertently generate them. Proving $P\ne NP$ would not by itself establish the average-case hardness that cryptography requires, much less the security of a particular construction. [Goldreich's discussion of computational difficulty](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html) explains this distinction. A separation between classical complexity classes would not, by itself, rule out efficient quantum attacks either.
+The biggest surprise would be $P=NP$ with a non-galactic algorithm: constants and polynomial degrees small enough to make attacks feasible at cryptographic sizes. Most complexity theorists expect $P\ne NP,$ a view reflected in [William Gasarch's surveys](https://www.cs.umd.edu/~gasarch/papers/poll3.pdf), but we have no proof.
+
+Even a proof that $P\ne NP$ would establish only that some problems with efficiently checkable solutions cannot be solved in polynomial time in the worst case. Cryptography needs hardness for the instances produced by its actual key-generation procedure. A generally difficult problem can have easy special cases, and a cryptosystem can inadvertently generate them. Proving $P\ne NP$ would not by itself establish the average-case hardness that cryptography requires, much less the security of a particular construction. [Goldreich's discussion of computational difficulty](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html) explains this distinction. A separation between classical complexity classes would not, by itself, rule out efficient quantum attacks either.
 
 **Cryptographic agility** is the ability to change algorithms, parameters, and keys while keeping a system operational. NIST treats it as a design requirement across protocols, applications, libraries, and infrastructure in [*Considerations for Achieving Crypto Agility*](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final).
 
@@ -340,3 +342,5 @@ The code and test vectors are in [github.com/darrelllong/cryptography](https://g
 10. Elaine Barker and colleagues. [*Considerations for Achieving Crypto Agility: Strategies and Practices.*](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final) NIST CSWP 39-upd1, December 19, 2025, updated June 29, 2026.
 11. Anthropic. [*Galactic quasi-polynomial quantum algorithms for integral and module lattices.*](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) November 2026, especially Sections 9.1, 9.6, and 12.5.
 12. Claude E. Shannon. [“Communication Theory of Secrecy Systems.”](https://pages.cs.wisc.edu/~rist/642-fall-2014/shannon-secrecy.pdf) *Bell System Technical Journal*, 28(4), pp. 656–715, October 1949.
+13. Richard J. Lipton. [“Galactic Algorithms.”](https://rjlipton.com/2010/10/23/galactic-algorithms/) *Gödel's Lost Letter and P=NP*, October 23, 2010.
+14. William I. Gasarch. [“The Third P =? NP Poll.”](https://www.cs.umd.edu/~gasarch/papers/poll3.pdf) *ACM SIGACT News*, 50(1), March 2019.
