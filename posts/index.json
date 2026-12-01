@@ -1,5 +1,17 @@
 [
   {
+    "slug": "2026-11-30-oil-and-vinegar",
+    "title": "Oil and Vinegar: Post-Quantum Signatures",
+    "date": "2026-11-30",
+    "tags": [
+      "cryptography",
+      "mathematics",
+      "post-quantum",
+      "rust"
+    ],
+    "excerpt": "A new quantum-algorithm result for module lattices prompted our Rust implementation of Unbalanced Oil and Vinegar. The mathematics, performance, and case for cryptographic agility."
+  },
+  {
     "slug": "2026-11-26-slug-factory",
     "title": "Slug Factory: Integer Factoring Utility",
     "date": "2026-11-26",

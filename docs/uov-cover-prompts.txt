@@ -1,0 +1,11 @@
+Tool: built-in image_gen
+Final asset: posts/images/uov-oil-and-vinegar.png
+Generated from a new prompt without reference images; selected by the author.
+
+Use case: illustration-story
+Create a new wide editorial cover illustration, a realistic fine oil painting with understated brushwork, warm natural daylight and a quiet tabletop background.
+Scene: a shallow ivory ceramic dish filled with golden olive oil and distinct dark pools of balsamic vinegar. A beautiful adult woman's hand dips a torn piece of French baguette into the dish. Crisp bread crust, airy crumb, luminous oil, a little ripple where the bread touches.
+Composition: medium close-up from an oblique overhead viewpoint, with the entire hand and a little wrist visible and plenty of space around them. The dish dominates the lower part of the picture; the hand occupies a modest area in the upper right. The hand is not an extreme close-up. One hand only.
+Hand: realistic adult human proportions, elegant slender fingers of normal length, the middle finger naturally longest, one thumb and four fingers. A relaxed three-point grip on the upper part of the bread, thumb opposed to index and middle; the remaining fingers curl naturally toward the palm. Well-groomed nails with a tasteful soft pink manicure and gently rounded almond tips of moderate length. Natural skin texture, subtle knuckles and correct joints. Paint the hand like a careful observational life study.
+Keep the subject simple: hand, baguette, shallow dish of olive oil and balsamic vinegar, tabletop. Landscape 3:2. No text, decorative symbols, jewelry or watermark.
+
