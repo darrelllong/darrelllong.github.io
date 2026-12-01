@@ -7,7 +7,7 @@ excerpt: "A new quantum-algorithm result for module lattices prompted our Rust i
 
 ![A woman's hand dipping a piece of baguette into a shallow dish of olive oil and balsamic vinegar, with a glass of red wine in the background.](/posts/images/uov-oil-and-vinegar-trattoria.png)
 
-The reason we have a UOV implementation now is Anthropic's November 2026 paper, [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf). It presents new quantum algorithms for several structured lattice problems. That is a concrete reason to have an alternative based on different mathematics.
+The reason we have a UOV implementation now is Anthropic's November 2026 paper, [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf). It presents new quantum algorithms for several structured lattice problems. That is a concrete reason to have an alternative based on different mathematics.
 
 Our [cryptography library](https://github.com/darrelllong/cryptography) already implements the module-lattice schemes ML-KEM and ML-DSA. We have now added **Unbalanced Oil and Vinegar (UOV)**, a digital signature scheme based on multivariate quadratic equations over finite fields. Our implementation is written in Rust from the UOV team's NIST round-three submission, [version 3.0, dated August 30, 2026](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf). It implements all four recommended parameter sets and all three key-storage variants.
 
@@ -97,9 +97,9 @@ Addition is bitwise exclusive-or. Multiplication is polynomial multiplication fo
 
 ## The oil subspace in the submission
 
-The current specification expresses the trapdoor as a hidden *oil subspace*. This gives a direct connection between the preceding explanation and our [Rust source](https://github.com/darrelllong/cryptography/blob/d51b8a3177e0f2eb34ff2a914fb0f346b465726c/src/public_key/uov.rs).
+The current specification expresses the trapdoor as a hidden *oil subspace*. This gives a direct connection between the preceding explanation and our implementation.
 
-Let $O$ be a secret $v\times m$ matrix. The oil subspace consists of vectors
+Let $O$ be a secret $v\times m$ matrix. In the preceding notation, the secret change of coordinates is $T^{-1}(a,o)=(a+Oo,o).$ The oil subspace consists of vectors
 
 $$
 \mathcal{O}=\left\{
@@ -148,7 +148,7 @@ $$
 \qquad i=1,\ldots,m.
 $$
 
-These are the rows of the linear system solved by the implementation. The secret matrix $O$ identifies the directions in which the quadratic terms vanish. A verifier sees the resulting public quadratic forms, including their oil–oil coefficient blocks, without knowing that subspace.
+These are the rows of the linear system solved by the implementation. The secret matrix $O$ identifies the directions in which the quadratic terms vanish. A verifier sees the resulting public quadratic forms, including the generally nonzero $P_i^{(3)}$ blocks in public coordinates, without knowing that subspace.
 
 The signature also includes a 16-byte random salt. SHAKE256 hashes the message followed by the salt to obtain $t.$ The vinegar vector is derived with SHAKE256 from the message, salt, secret seed, and a retry counter. The signer tries at most 256 counter values. The encoded signature is the vector $s$ followed by the salt; verification recomputes the target and evaluates the public map.
 
@@ -166,7 +166,7 @@ where $A$ is public and $s$ and $e$ have small entries. The error vector $e$ pre
 
 ML-DSA, derived from [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf), uses module-lattice assumptions. Its signing algorithm constructs a commitment and a hash-derived challenge, then uses rejection sampling to keep the response within the required bounds and control what it reveals about the secret. It does not invert a quadratic map by recovering oil variables.
 
-Both families are studied for resistance to quantum attacks. Shor's algorithms for factoring and discrete logarithms do not directly solve their underlying problems. Other quantum algorithms can exploit their mathematical structure.
+Both families are studied for resistance to quantum attacks. Shor's algorithms for factoring and discrete logarithms do not directly solve their underlying problems. For UOV, the known quantum attacks apply Grover's algorithm to exhaustive-search components of classical attacks. The resulting speedup is at most quadratic and is accounted for in the recommended parameters, as described in Section 4.8 of the UOV specification. Structured lattice problems admit other quantum approaches, including the algorithms discussed below.
 
 | Property | UOV | ML-DSA |
 |---|---|---|
@@ -178,17 +178,17 @@ Both families are studied for resistance to quantum attacks. Shor's algorithms f
 
 UOV's security depends on the difficulty of forging for its particular distribution of structured public maps. General statements about the difficulty of solving quadratic systems do not establish the security of those maps. Recovering the oil subspace is another route to forgery, and attacks on that structure affect parameter selection. [Beullens's 2021 analysis](https://doi.org/10.1007/978-3-030-77870-5_13) develops attacks on UOV and Rainbow; the current submission incorporates subsequent analysis as well.
 
-NIST's [May 2026 status report](https://csrc.nist.gov/pubs/ir/8610/final) advanced UOV to the third round of its additional-signature process. It also discusses attacks that reduced the security of earlier parameter sets. The August 2026 submission revises three of the four sets. Our implementation uses those round-three parameters. UOV remains a candidate; ML-DSA is standardized in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final).
+NIST's [May 2026 status report](https://csrc.nist.gov/pubs/ir/8610/final) advanced UOV to the third round of its additional-signature process. Its discussion of the wedge attack describes how exterior products expose the hidden oil subspace, reducing the estimated security of three earlier parameter sets. A subsequent attack exploiting the small field characteristic brought `uov-Ip`, `uov-III`, and `uov-V` below their target security strengths. The August 2026 submission revises those three sets; `uov-Is` is unchanged. Our implementation uses the revised parameters. UOV remains a candidate; ML-DSA is standardized in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final).
 
 ## The new lattice result
 
-The [Anthropic paper](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) gives quasi-polynomial quantum algorithms for module lattices over $\mathbb{Z}[x]/(x^n+1),$ where $n$ is a power of two and the module rank is at most polylogarithmic in $n.$ Its results include search Module-LWE with short secrets and errors under specified modulus and noise conditions. Quasi-polynomial time has the form
+The [Anthropic paper](https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) gives quasi-polynomial quantum algorithms for module lattices over $\mathbb{Z}[x]/(x^n+1),$ where $n$ is a power of two and the module rank is at most polylogarithmic in $n.$ Its results include search Module-LWE with short secrets and errors under specified modulus and noise conditions. Quasi-polynomial time has the form
 
 $$
 2^{(\log n)^{O(1)}}.
 $$
 
-Sections 9.6 and 12.5 describe asymptotic parameter families extending ML-KEM and ML-DSA as the ring degree grows. Those families are not the fixed parameter sets in the standards. The authors call the algorithms *galactic*, in the sense discussed by [Richard Lipton](https://rjlipton.com/2010/10/23/galactic-algorithms/): favorable asymptotic bounds with costs that make the algorithms impractical at realistic input sizes. They explicitly state that the algorithms are impractical for the standardized parameters; their success-probability bounds for ML-DSA's rounded samples are also uninformative at those parameters. The result does not establish a practical break of ML-KEM or ML-DSA.
+Sections 9.6 and 12.5 describe asymptotic parameter families extending ML-KEM and ML-DSA as the ring degree grows. Those families are not the fixed parameter sets in the standards. The ML-DSA discussion concerns key recovery; the paper does not treat ML-DSA's Module-SIS parameters. The authors call the algorithms *galactic*, in the sense discussed by [Richard Lipton](https://rjlipton.com/2010/10/23/galactic-algorithms/): favorable asymptotic bounds with costs that make the algorithms impractical at realistic input sizes. They explicitly state that the algorithms are impractical for the standardized parameters; their success-probability bounds for ML-DSA's rounded samples are also uninformative at those parameters. The result does not establish a practical break of ML-KEM or ML-DSA.
 
 It does change what we know about algorithms for this structured family. As Lipton explains, a galactic algorithm can introduce techniques that later lead to practical algorithms. That is enough to motivate implementing a signature scheme whose security rests on a different problem. UOV supplies that alternative for signatures; it does not perform ML-KEM's key-encapsulation function.
 
@@ -263,9 +263,9 @@ For the same seed and parameter set, these are representations of the same key p
 
 The main work is finite-field arithmetic and matrix operations. The code packs sixteen $\mathbb{F}_{16}$ elements or eight $\mathbb{F}_{256}$ elements into a 64-bit word. A scalar multiplication operates across those packed elements using shifts, masks, and exclusive-or. Inversion uses a fixed exponentiation sequence. SHAKE256 and AES-128-CTR come from the library's existing modules.
 
-The signing solver uses masked row operations. Scratch buffers are reused across attempts. The number of attempts can vary when a matrix is singular, so the total signing time can vary. The code lives under `cryptography::vt`, and the repository includes compiler-output checks for the two fields on Apple ARM, Linux ARM, and Linux x86-64.
+The signing solver uses masked row operations. Scratch buffers are reused across attempts. The number of attempts can vary when a matrix is singular, so the total signing time can vary. The API lives under `cryptography::vt`, whose default rule is to assume variable timing. Its documentation lists UOV signing as an exception for avoiding secret-dependent branches, table indices, and divisions. The repository includes compiler-output checks for the two fields on Apple ARM, Linux ARM, and Linux x86-64.
 
-With a compact secret key, signing computes the required linear-system coefficients without building the full collection of $S_i$ matrices. Compressed-key verification generates public coefficients as needed in 4 KiB chunks. These choices reduce working storage, while expanded keys retain precomputed values for repeated operations.
+Compact-key signing follows the round-three submission's optimization, credited to Amagasa, Ueno, and Homma: it forms each row $a^TS_i$ without explicitly building the $S_i$ matrices. It still regenerates all the $P^{(1)}$ and $P^{(2)}$ blocks for every signature. This saves the matrix products used to build $S,$ but the signer still needs substantial working storage. Compressed-key verification streams public coefficients in 4 KiB chunks and skips those belonging to monomials whose value is zero, using the specification's *lazy sampling*. Streaming reduces the verifier's working storage. Expanded keys retain precomputed values for repeated operations.
 
 Here is the API using a caller-supplied cryptographic random generator:
 
@@ -290,11 +290,11 @@ fn example<R: Csprng>(rng: &mut R) {
 }
 ```
 
-The [known-answer tests](https://github.com/darrelllong/cryptography/blob/d51b8a3177e0f2eb34ff2a914fb0f346b465726c/tests/vectors/uov_r3_kat.txt) contain ten records per parameter set, generated from the submission's reference implementation through NIST's test harness. They check signatures byte for byte and compare SHA-256 digests of the large key encodings. The release-mode test replays all forty records, checking key expansion, signing with both private-key forms, and verification with both public-key forms. Additional tests cover field arithmetic, singular systems, encodings, and altered signatures.
+The known-answer tests contain ten records per parameter set, generated from the submission's reference implementation through NIST's test harness. They check signatures byte for byte and compare SHA-256 digests of the large key encodings. The release-mode test replays all forty records, checking key expansion, signing with both private-key forms, and verification with both public-key forms. Additional tests cover field arithmetic, singular systems, encodings, and altered signatures.
 
 ## Performance
 
-The repository's [November 30 measurements](https://github.com/darrelllong/cryptography/blob/e488e45/POSTQUANTUM.md#L786-L820) were taken on `baase`, an ARM Cortex-X925 host, pinned to CPU 9 while the machine was idle, using rustc 1.100.0. These recorded results precede the latest implementation changes.
+The repository's November 30 measurements were taken on `baase`, an ARM Cortex-X925 host, pinned to CPU 9 while the machine was idle, using rustc 1.100.0. These recorded results precede the latest implementation changes.
 
 We use [Pilot, described in my post on performance evaluation](/blog/2026-03-06-performance-evaluation/), to determine how much measurement each benchmark needs. It checks the accumulating readings for autocorrelation and uses a confidence-interval target to decide when enough data have been collected. The experiment specifies the statistical requirements; Pilot determines the number of rounds needed to meet them.
 
@@ -320,13 +320,13 @@ Keeping keys compressed increases the per-operation work:
 | uov-III | 4.022 | 3.447 |
 | uov-V | 9.652 | 8.167 |
 
-For `uov-Is`, the full 90% interval widths were 0.004048 ms for compact-key signing and 0.009221 ms for compressed-key verification. The linked report contains the intervals and Pilot's resulting round counts for every set and operation.
+For `uov-Is`, the full 90% interval widths were 0.004048 ms for compact-key signing and 0.009221 ms for compressed-key verification. The repository's performance report contains the intervals and Pilot's resulting round counts for every set and operation.
 
-The [benchmark driver](https://github.com/darrelllong/cryptography/blob/d51b8a3177e0f2eb34ff2a914fb0f346b465726c/src/bin/pilot_pk.rs) uses a 32-byte message. Key generation is outside the signing timer; key generation and signature creation are outside the verification timer. Verification repeatedly checks the same signature with the same key. These measurements describe repeated operations on resident data and exclude application-level key distribution and serialization.
+The benchmark driver uses a 32-byte message. Key generation is outside the signing timer; key generation and signature creation are outside the verification timer. Verification repeatedly checks the same signature with the same key. These measurements describe repeated operations on resident data and exclude application-level key distribution and serialization.
 
 For `uov-Is`, verification with the compressed public key takes about 26 times as long as verification with the expanded key. Expanding a frequently used public key once avoids regenerating its coefficients for each signature. The application can store the compressed form and retain the expanded form while using it.
 
-The code and test vectors are in [github.com/darrelllong/cryptography](https://github.com/darrelllong/cryptography). The [benchmark instructions](https://github.com/darrelllong/cryptography/blob/d51b8a3177e0f2eb34ff2a914fb0f346b465726c/BENCHMARKING.md) describe the Pilot setup and workload controls.
+The library repository includes the code, test vectors, complete performance report, and instructions for reproducing the measurements.
 
 ## References
 
@@ -340,7 +340,7 @@ The code and test vectors are in [github.com/darrelllong/cryptography](https://g
 8. Gorjan Alagic and colleagues. [*Status Report on the Second Round of the Additional Digital Signature Schemes for the NIST Post-Quantum Cryptography Standardization Process.*](https://csrc.nist.gov/pubs/ir/8610/final) NIST IR 8610, May 2026.
 9. Oded Goldreich. [*Foundations of Cryptography*, Volume 1: Basic Tools.](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html) Cambridge University Press, 2001, Chapter 2, “Computational Difficulty.”
 10. Elaine Barker and colleagues. [*Considerations for Achieving Crypto Agility: Strategies and Practices.*](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final) NIST CSWP 39-upd1, December 19, 2025, updated June 29, 2026.
-11. Anthropic. [*Galactic quasi-polynomial quantum algorithms for integral and module lattices.*](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) November 2026, especially Sections 9.1, 9.6, and 12.5.
+11. Anthropic. [*Galactic quasi-polynomial quantum algorithms for integral and module lattices.*](https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) November 2026, especially Sections 9.1, 9.6, and 12.5.
 12. Claude E. Shannon. [“Communication Theory of Secrecy Systems.”](https://pages.cs.wisc.edu/~rist/642-fall-2014/shannon-secrecy.pdf) *Bell System Technical Journal*, 28(4), pp. 656–715, October 1949.
 13. Richard J. Lipton. [“Galactic Algorithms.”](https://rjlipton.com/2010/10/23/galactic-algorithms/) *Gödel's Lost Letter and P=NP*, October 23, 2010.
 14. William I. Gasarch. [“The Third P =? NP Poll.”](https://www.cs.umd.edu/~gasarch/papers/poll3.pdf) *ACM SIGACT News*, 50(1), March 2019.
