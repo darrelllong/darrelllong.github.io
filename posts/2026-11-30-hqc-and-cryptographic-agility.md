@@ -105,7 +105,7 @@ All three produce a 32-byte shared secret. The private key holds the seed rather
 
 These measurements were taken on November 30, 2026, on an idle Cortex-X925 pinned to CPU 9, with Rust 1.100.0, before the buffer wiping described above was added. [Pilot](/blog/2026-03-06-performance-evaluation/) chose the number of rounds for each operation from its stopping criteria, with 90% confidence intervals and a five-minute session limit per operation.
 
-| Operation | Mean ± 90% confidence-interval half-width, ms |
+| Operation | Mean ± 90% confidence interval, ms |
 |---|---:|
 | HQC-1 key generation | 0.1697 ± 0.000520 |
 | HQC-1 encapsulation | 0.3632 ± 0.0011745 |
