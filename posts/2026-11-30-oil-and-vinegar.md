@@ -15,7 +15,7 @@ UOV produces short signatures and supports fast signing and verification with ex
 
 ## Quadratic equations with a hidden structure
 
-A digital signature binds a message to a private key. Anyone holding the corresponding public key can check the signature. In UOV, the public key is a collection of $m$ quadratic polynomials in $n$ variables over a finite field $\mathbb{F}_q$. Together they define a map
+A digital signature binds a message to a private key. Anyone holding the corresponding public key can check the signature. In UOV, the public key is a collection of $m$ quadratic polynomials in $n$ variables over a finite field $\mathbb{F}_q.$ Together they define a map
 
 $$
 P:\mathbb{F}_q^n\longrightarrow\mathbb{F}_q^m.
@@ -29,7 +29,7 @@ $$
 
 The private key provides a *trapdoor*: information that makes finding such a preimage efficient.
 
-To see how it works, begin in the signer's private coordinate system. Divide the variables into $v$ vinegar variables, $a_1,\ldots,a_v$, and $m$ oil variables, $o_1,\ldots,o_m$, with $n=v+m$. Consider the homogeneous quadratic forms used by the current construction:
+To see how it works, begin in the signer's private coordinate system. Divide the variables into $v$ vinegar variables, $a_1,\ldots,a_v,$ and $m$ oil variables, $o_1,\ldots,o_m,$ with $n=v+m.$ Consider the homogeneous quadratic forms used by the current construction:
 
 $$
 F_i(a,o)=
@@ -38,7 +38,7 @@ F_i(a,o)=
 \qquad 1\leq i\leq m.
 $$
 
-There are vinegar–vinegar products and vinegar–oil products, but **no oil–oil products**. In particular, there are no terms $o_jo_k$, including squares $o_j^2$.
+There are vinegar–vinegar products and vinegar–oil products, but **no oil–oil products**. In particular, there are no terms $o_jo_k,$ including squares $o_j^2.$
 
 Once we choose values for the vinegar variables, every remaining equation is linear in the oil variables. Write
 
@@ -56,13 +56,13 @@ $$
 
 an $m\times m$ linear system. Gaussian elimination finds the oil variables when the matrix is invertible. If it is singular, the signer chooses another vinegar vector and tries again.
 
-The public equations hide this division. In the usual description, an invertible secret linear transformation $T$ mixes the coordinates, and the public map is $P=F\circ T$. The signer solves $F(a,o)=t$ and publishes $s=T^{-1}(a,o)$. Verification checks $P(s)=t$. The verifier needs neither $T$ nor the oil–vinegar division.
+The public equations hide this division. In the usual description, an invertible secret linear transformation $T$ mixes the coordinates, and the public map is $P=F\circ T.$ The signer solves $F(a,o)=t$ and publishes $s=T^{-1}(a,o).$ Verification checks $P(s)=t.$ The verifier needs neither $T$ nor the oil–vinegar division.
 
-The name *unbalanced* means there are more vinegar variables than oil variables: $v>m$. Patarin's original balanced construction had equal numbers. [Kipnis and Shamir's 1998 attack](https://doi.org/10.1007/BFb0055733) recovered its hidden structure. [Kipnis, Patarin, and Goubin introduced UOV in 1999](https://doi.org/10.1007/3-540-48910-X_15), changing that balance and analyzing the resulting construction.
+The name *unbalanced* means there are more vinegar variables than oil variables: $v>m.$ Patarin's original balanced construction had equal numbers. [Kipnis and Shamir's 1998 attack](https://doi.org/10.1007/BFb0055733) recovered its hidden structure. [Kipnis, Patarin, and Goubin introduced UOV in 1999](https://doi.org/10.1007/3-540-48910-X_15), changing that balance and analyzing the resulting construction.
 
 ## A small example
 
-For an example we can calculate by hand, work modulo 7, with three vinegar variables $a,b,c$ and two oil variables $x,y$:
+For an example we can calculate by hand, work modulo 7, with three vinegar variables $a,b,c$ and two oil variables $x,y:$
 
 $$
 \begin{aligned}
@@ -71,7 +71,7 @@ F_2&=b^2+c^2+bx+cy.
 \end{aligned}
 $$
 
-Choose $(a,b,c)=(1,2,3)$ and target $t=(0,2)$. Substituting the vinegar values gives
+Choose $(a,b,c)=(1,2,3)$ and target $t=(0,2).$ Substituting the vinegar values gives
 
 $$
 \begin{aligned}
@@ -80,9 +80,9 @@ x+2y&=4\pmod 7,\\
 \end{aligned}
 $$
 
-Subtracting twice the first equation from the second gives $-y=2\pmod 7$, so $y=5$ and $x=1$. Substitution in the original forms gives $F_1=14=0\pmod 7$ and $F_2=30=2\pmod 7$.
+Subtracting twice the first equation from the second gives $-y=2\pmod 7,$ so $y=5$ and $x=1.$ Substitution in the original forms gives $F_1=14=0\pmod 7$ and $F_2=30=2\pmod 7.$
 
-This example shows the signing calculation in private coordinates. The public key would contain the equations after the secret change of coordinates. The actual parameter sets use much larger systems over $\mathbb{F}_{16}$ or $\mathbb{F}_{256}$.
+This example shows the signing calculation in private coordinates. The public key would contain the equations after the secret change of coordinates. The actual parameter sets use much larger systems over $\mathbb{F}_{16}$ or $\mathbb{F}_{256}.$
 
 These fields are not integers modulo 16 or 256. Their elements are binary polynomials, reduced modulo an irreducible polynomial. In this implementation,
 
@@ -119,7 +119,7 @@ P_i^{(1)}&P_i^{(2)}\\
 \qquad P_i(s)=s^TP_i s.
 $$
 
-Key generation obtains $P_i^{(1)}$ and $P_i^{(2)}$ from a public seed. It constructs $P_i^{(3)}$ so that $P_i(Oo,o)=0$ for every $o$. In matrix form,
+Key generation obtains $P_i^{(1)}$ and $P_i^{(2)}$ from a public seed. It constructs $P_i^{(3)}$ so that $P_i(Oo,o)=0$ for every $o.$ In matrix form,
 
 $$
 P_i^{(3)}=\operatorname{Upper}\!\left(
@@ -129,13 +129,13 @@ $$
 
 Here $\operatorname{Upper}$ retains the diagonal and combines each pair of off-diagonal entries into one upper-triangular entry. This preserves the represented quadratic polynomial without storing each cross term twice.
 
-For a chosen vinegar vector $a$, the signer looks for a signature vector of the form
+For a chosen vinegar vector $a,$ the signer looks for a signature vector of the form
 
 $$
 s=\begin{pmatrix}a+Oo\\o\end{pmatrix}.
 $$
 
-Expanding $s^TP_i s$ cancels the terms quadratic in $o$. Define
+Expanding $s^TP_i s$ cancels the terms quadratic in $o.$ Define
 
 $$
 S_i=(P_i^{(1)}+P_i^{(1)T})O+P_i^{(2)}.
@@ -150,7 +150,7 @@ $$
 
 These are the rows of the linear system solved by the implementation. The secret matrix $O$ identifies the directions in which the quadratic terms vanish. A verifier sees the resulting public quadratic forms, including their oil–oil coefficient blocks, without knowing that subspace.
 
-The signature also includes a 16-byte random salt. SHAKE256 hashes the message followed by the salt to obtain $t$. The vinegar vector is derived with SHAKE256 from the message, salt, secret seed, and a retry counter. The signer tries at most 256 counter values. The encoded signature is the vector $s$ followed by the salt; verification recomputes the target and evaluates the public map.
+The signature also includes a 16-byte random salt. SHAKE256 hashes the message followed by the salt to obtain $t.$ The vinegar vector is derived with SHAKE256 from the message, salt, secret seed, and a retry counter. The signer tries at most 256 counter values. The encoded signature is the vector $s$ followed by the salt; verification recomputes the target and evaluates the public map.
 
 ## How UOV differs from lattice cryptography
 
@@ -162,7 +162,7 @@ $$
 t=As+e\pmod q,
 $$
 
-where $A$ is public and $s$ and $e$ have small entries. The error vector $e$ prevents ordinary linear elimination from recovering the secret. Module constructions organize these values as vectors and matrices of polynomials. Short Integer Solution problems ask for a nonzero short vector satisfying a modular relation such as $Az=0\pmod q$.
+where $A$ is public and $s$ and $e$ have small entries. The error vector $e$ prevents ordinary linear elimination from recovering the secret. Module constructions organize these values as vectors and matrices of polynomials. Short Integer Solution problems ask for a nonzero short vector satisfying a modular relation such as $Az=0\pmod q.$
 
 ML-DSA, derived from [CRYSTALS-Dilithium](https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf), uses module-lattice assumptions. Its signing algorithm constructs a commitment and a hash-derived challenge, then uses rejection sampling to keep the response within the required bounds and control what it reveals about the secret. It does not invert a quadratic map by recovering oil variables.
 
@@ -182,7 +182,7 @@ NIST's [May 2026 status report](https://csrc.nist.gov/pubs/ir/8610/final) advanc
 
 ## The new lattice result
 
-The [Anthropic paper](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) gives quasi-polynomial quantum algorithms for module lattices over $\mathbb{Z}[x]/(x^n+1)$, where $n$ is a power of two and the module rank is at most polylogarithmic in $n$. Its results include search Module-LWE with short secrets and errors under specified modulus and noise conditions. Quasi-polynomial time has the form
+The [Anthropic paper](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) gives quasi-polynomial quantum algorithms for module lattices over $\mathbb{Z}[x]/(x^n+1),$ where $n$ is a power of two and the module rank is at most polylogarithmic in $n.$ Its results include search Module-LWE with short secrets and errors under specified modulus and noise conditions. Quasi-polynomial time has the form
 
 $$
 2^{(\log n)^{O(1)}}.
@@ -196,7 +196,7 @@ It does change what we know about algorithms for this structured family. That is
 
 We live in uncertain times. It is stupid to be wedded to a single cryptographic algorithm. If an unpleasant surprise makes an algorithm unsafe, we need to be able to replace it without rebuilding every system that depends on it.
 
-We do not have a proof that $P\ne NP$. Even that would establish only that some problems with efficiently checkable solutions cannot be solved in polynomial time in the worst case. Cryptography needs hardness for the instances produced by its actual key-generation procedure. A generally difficult problem can have easy special cases, and a cryptosystem can inadvertently generate them. Proving $P\ne NP$ would not by itself establish the average-case hardness that cryptography requires, much less the security of a particular construction. [Goldreich's discussion of computational difficulty](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html) explains this distinction. A separation between classical complexity classes would not, by itself, rule out efficient quantum attacks either.
+We do not have a proof that $P\ne NP.$ Even that would establish only that some problems with efficiently checkable solutions cannot be solved in polynomial time in the worst case. Cryptography needs hardness for the instances produced by its actual key-generation procedure. A generally difficult problem can have easy special cases, and a cryptosystem can inadvertently generate them. Proving $P\ne NP$ would not by itself establish the average-case hardness that cryptography requires, much less the security of a particular construction. [Goldreich's discussion of computational difficulty](https://www.wisdom.weizmann.ac.il/~oded/foc-book.html) explains this distinction. A separation between classical complexity classes would not, by itself, rule out efficient quantum attacks either.
 
 **Cryptographic agility** is the ability to change algorithms, parameters, and keys while keeping a system operational. NIST treats it as a design requirement across protocols, applications, libraries, and infrastructure in [*Considerations for Achieving Crypto Agility*](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final).
 
