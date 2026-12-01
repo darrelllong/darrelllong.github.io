@@ -1,6 +1,6 @@
 Tool: built-in image_gen
 Original asset: posts/images/uov-oil-and-vinegar.png
-Current cover: posts/images/uov-oil-and-vinegar-red-wine.png
+Current cover: posts/images/uov-oil-and-vinegar-trattoria.png
 Generated from a new prompt without reference images; selected by the author.
 
 Use case: illustration-story

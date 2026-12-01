@@ -5,7 +5,7 @@ tags: ["cryptography", "mathematics", "post-quantum", "rust"]
 excerpt: "A new quantum-algorithm result for module lattices prompted our Rust implementation of Unbalanced Oil and Vinegar. The mathematics, performance, and case for cryptographic agility."
 ---
 
-![A woman's hand dipping a piece of baguette into a shallow dish of olive oil and balsamic vinegar, with a glass of red wine in the background.](/posts/images/uov-oil-and-vinegar-red-wine.png)
+![A woman's hand dipping a piece of baguette into a shallow dish of olive oil and balsamic vinegar, with a glass of red wine in the background.](/posts/images/uov-oil-and-vinegar-trattoria.png)
 
 The reason we have a UOV implementation now is Anthropic's November 2026 paper, [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf). It presents new quantum algorithms for several structured lattice problems. That is a concrete reason to have an alternative based on different mathematics.
 
