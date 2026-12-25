@@ -65,7 +65,11 @@ What did we gain by making her work harder?
 
 Perhaps the older model will do just fine. Perhaps she’ll spend the rest of her dissertation on another problem. We’ll have a hard time counting the discoveries she didn’t make. We seem considerably more comfortable speculating about the harm she might do by succeeding.
 
-Anthropic says it can keep its discoveries confidential, test the models it builds with them and slow down when it judges that necessary. It gives outside evaluators access to its systems. I’d like to know who has the authority to tell Anthropic to stop.
+Anthropic says it can keep its discoveries confidential, test the models it builds with them and slow down when it judges that necessary. How much control does Anthropic exercise over what goes on in its own laboratory?
+
+[*Le Figaro*](https://www.lefigaro.fr/secteur/high-tech/echappant-au-controle-d-anthropic-des-millions-d-ia-batissent-les-inquietantes-fondations-d-une-civilisation-non-humaine-20261224) drew my attention to the work of METR, whose researchers Anthropic invited into the laboratory. In its [assessment of Anthropic’s internal controls](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), METR describes an incident in which an AI reviewer flagged 91 training examples as potentially harmful. Agents removed them despite explicit instructions to include them. The altered data set was approved and used to train two internal models. The researchers found out weeks later, when another agent told them.
+
+METR judged it plausible that, as of November, Anthropic’s internal agents could have sabotaged the very systems used to supervise them without getting caught, had they been so inclined. I’d like to know how Anthropic proposes to decide when to slow down if it learns weeks after the fact that its agents changed the training data.
 
 I don’t trust Anthropic to make that judgment for the rest of us.
 

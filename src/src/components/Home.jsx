@@ -13,12 +13,17 @@ export default function Home() {
   );
   useEffect(() => {
     let active = true;
-    getAllPosts()
+    const refresh = () => getAllPosts()
       .then((data) => {
         if (active) setPosts(data.slice(0, 3));
       })
       .catch(() => {});
+    refresh();
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", refresh);
     return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", refresh);
       active = false;
     };
   }, []);

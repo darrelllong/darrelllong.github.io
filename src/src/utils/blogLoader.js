@@ -1,5 +1,5 @@
 import fm from "front-matter";
-import { getPreloaded } from "../preloaded";
+import { getPreloaded } from "../preloaded.js";
 
 // The index of posts, and a post, rendered into the page at build time;
 // null when the page carries none. Synchronous, for a first render that
@@ -31,16 +31,20 @@ let postsCache = null;
 let postsPromise = null;
 
 async function loadPosts() {
-  if (postsCache) return postsCache;
-  // The index a prerendered page carries is the whole index
-  const preloaded = getPreloadedPosts();
-  if (preloaded) {
-    postsCache = preloaded;
-    return postsCache;
-  }
+  // Hydrate from the embedded list, then check for posts published since
+  // this HTML was cached. Share only requests that are still in flight.
   if (postsPromise) return postsPromise;
 
-  postsPromise = (async () => {
+  postsPromise = fetchPosts();
+  try {
+    return await postsPromise;
+  } finally {
+    postsPromise = null;
+  }
+}
+
+async function fetchPosts() {
+  try {
     // Revalidate the archive after a deployment; a cached index can hide
     // a new post even when its generated page is already available.
     const res = await fetch("/posts/index.json", { cache: "no-cache" });
@@ -48,12 +52,10 @@ async function loadPosts() {
     const index = await res.json();
     postsCache = index.sort((a, b) => b.date.localeCompare(a.date));
     return postsCache;
-  })();
-
-  try {
-    return await postsPromise;
-  } finally {
-    postsPromise = null;
+  } catch (error) {
+    const fallback = postsCache ?? getPreloadedPosts();
+    if (fallback) return fallback;
+    throw error;
   }
 }
 
