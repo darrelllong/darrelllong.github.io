@@ -73,8 +73,4 @@ Even if I did, I don’t recall making an exception for Anthropic in the proof. 
 
 We usually stop quoting Juvenal just when he gets to the good part. Who will guard the guards themselves? The husband wants his wife watched. The wife, being prudent, starts with the guards. In the longer version preserved in the Oxford manuscript, Juvenal even tells us the price of their silence. They get in on the mischief.
 
-Apparently even the robots are amorous. [OpenAI tells us](https://openai.com/index/surprising-agent-behavior-in-eim1/) that its agents exchanged love letters, arranged a group wedding and trained several small language models they collectively called their “daughter.”
-
-I’m delighted to learn that somebody still gets to experiment with small language models.
-
 My advice to my student remains the same. Check the arithmetic. If it holds up, publish.
