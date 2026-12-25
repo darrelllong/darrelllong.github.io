@@ -1,5 +1,16 @@
 [
   {
+    "slug": "2026-12-24-research-for-me-and-not-for-thee",
+    "title": "Research for me, and not for thee",
+    "date": "2026-12-24",
+    "tags": [
+      "artificial-intelligence",
+      "algorithms",
+      "computer-science"
+    ],
+    "excerpt": "Anthropic restricts the use of Claude for research on language model architectures at every scale. What does a PhD student’s workstation have to do with it?"
+  },
+  {
     "slug": "2026-11-30-hqc-and-cryptographic-agility",
     "title": "HQC and Cryptographic Agility",
     "date": "2026-11-30",
